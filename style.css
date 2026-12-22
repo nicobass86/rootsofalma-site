@@ -1,0 +1,160 @@
+@font-face {
+  font-family: "Radicella Nera";
+  src: url("fonts/Radicella-Nera.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --paper: #f4ecda;
+  --card: #fbf7ee;
+  --ink: #3a2f24;
+  --soft: #7a6c58;
+  --red: #b8402f;
+  --green: #4f7a4a;
+  --line: #ddd0b4;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--paper); }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  font-size: 18px;
+  line-height: 1.6;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(255, 255, 255, 0.55), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(120, 100, 70, 0.025) 0 2px, transparent 2px 5px),
+    var(--paper);
+}
+
+a { color: var(--green); }
+
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+
+/* --- Barra in alto --- */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+}
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+.brand img { width: 44px; height: 44px; border-radius: 10px; box-shadow: 0 2px 6px rgba(60, 40, 20, 0.25); }
+.brand span { font-family: "Radicella Nera", Georgia, serif; font-size: 26px; color: var(--red); }
+.top nav { display: flex; gap: 18px; font-size: 15px; }
+.top nav a { color: var(--soft); text-decoration: none; }
+.top nav a:hover { color: var(--ink); }
+
+/* --- Copertina --- */
+.hero { margin: 8px 0 0; }
+.hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 8px solid #fff;
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(60, 40, 20, 0.22);
+  transform: rotate(-0.6deg);
+}
+
+.lead { text-align: center; margin: 46px auto 10px; max-width: 700px; }
+.lead h1 {
+  font-family: "Radicella Nera", Georgia, serif;
+  font-weight: normal;
+  color: var(--red);
+  font-size: clamp(44px, 8vw, 76px);
+  line-height: 1.05;
+  margin: 0 0 14px;
+  text-shadow: 3px 3px 0 #fff;
+}
+.lead p { font-size: 21px; margin: 0 0 12px; }
+.lead .tag { font-style: italic; color: var(--soft); }
+
+.badge {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 10px 22px;
+  background: var(--red);
+  color: #fff;
+  border-radius: 999px;
+  font-size: 16px;
+  box-shadow: 0 3px 0 #8a2d20;
+}
+
+/* --- Sezioni con le immagini --- */
+.feature {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 36px;
+  align-items: center;
+  margin: 70px 0;
+}
+.feature.flip { grid-template-columns: 1fr 1.25fr; }
+.feature.flip .shot { order: 2; }
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 7px solid #fff;
+  border-radius: 3px;
+  box-shadow: 0 8px 22px rgba(60, 40, 20, 0.2);
+  transform: rotate(0.8deg);
+}
+.feature.flip .shot img { transform: rotate(-0.8deg); }
+.feature h2 { font-size: 27px; line-height: 1.2; margin: 0 0 10px; color: var(--ink); }
+.feature p { margin: 0 0 10px; }
+
+.worlds {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 30px 32px;
+  margin: 70px 0;
+  box-shadow: 0 4px 14px rgba(60, 40, 20, 0.08);
+}
+.worlds h2 { margin: 0 0 14px; font-size: 27px; }
+.worlds ul { margin: 0; padding-left: 20px; }
+.worlds li { margin: 6px 0; }
+
+/* --- Pagine di testo (privacy, supporto) --- */
+.doc {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 34px 38px 40px;
+  margin: 20px 0 50px;
+  box-shadow: 0 4px 14px rgba(60, 40, 20, 0.08);
+}
+.doc h1 { font-size: 32px; line-height: 1.2; margin: 0 0 6px; }
+.doc h2 { font-size: 21px; margin: 1.8em 0 0.4em; }
+.doc .date { color: var(--soft); font-size: 15px; margin: 0 0 1.4em; }
+.doc hr { border: none; border-top: 1px solid var(--line); margin: 48px 0; }
+
+/* --- Fondo pagina --- */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 26px 0 40px;
+  font-size: 15px;
+  color: var(--soft);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  justify-content: space-between;
+}
+footer a { color: var(--soft); }
+
+@media (max-width: 720px) {
+  body { font-size: 17px; }
+  .feature, .feature.flip { grid-template-columns: 1fr; gap: 18px; margin: 48px 0; }
+  .feature.flip .shot { order: 0; }
+  .top nav { gap: 12px; }
+  .brand span { font-size: 22px; }
+  .doc { padding: 24px 20px 30px; }
+  .worlds { padding: 22px 20px; }
+}
+
+.feature > *, .hero, .lead { min-width: 0; }
+img { max-width: 100%; }
